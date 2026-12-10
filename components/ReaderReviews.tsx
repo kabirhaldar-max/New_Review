@@ -49,8 +49,54 @@ function parseReviewer(displayName: string, kind: 'customer' | 'employee') {
   return { author, location, initials: initials || 'CR' };
 }
 
-function starText(rating: number): string {
-  return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+function StarGlyphs({ rating }: { rating: number }) {
+  return (
+    <>
+      {[1, 2, 3, 4, 5].map((n) => {
+        const diff = rating - (n - 1);
+        if (diff >= 0.75) {
+          return (
+            <span key={n} className="star-filled" aria-hidden="true">
+              ★
+            </span>
+          );
+        }
+        if (diff >= 0.25) {
+          return (
+            <span
+              key={n}
+              className="star-half"
+              aria-hidden="true"
+              style={{
+                position: 'relative',
+                display: 'inline-block',
+                color: '#d5d9e6',
+              }}
+            >
+              ★
+              <span
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  top: 0,
+                  width: '50%',
+                  overflow: 'hidden',
+                  color: '#f59e0b',
+                }}
+              >
+                ★
+              </span>
+            </span>
+          );
+        }
+        return (
+          <span key={n} className="star-muted" aria-hidden="true">
+            ★
+          </span>
+        );
+      })}
+    </>
+  );
 }
 
 const AVATAR_TONES = ['tone-teal', 'tone-orange', 'tone-sage', 'tone-umber'] as const;
@@ -209,19 +255,7 @@ export function ReaderReviews({
                   className="rating-score-stars"
                   aria-label={`Average ${Number(data.average).toFixed(1)} out of 5 stars`}
                 >
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <span
-                      key={n}
-                      className={
-                        n <= Math.round(Number(data.average))
-                          ? 'star-filled'
-                          : 'star-muted'
-                      }
-                      aria-hidden="true"
-                    >
-                      ★
-                    </span>
-                  ))}
+                  <StarGlyphs rating={Number(data.average)} />
                 </div>
                 <p className="rating-score-caption">
                   Based on {data.total}{' '}
@@ -230,7 +264,9 @@ export function ReaderReviews({
               </div>
 
               <div className="rating-bars" aria-label="Rating distribution">
-                {[5, 4, 3, 2, 1].map((star) => {
+                {[5, 4.5, 4, 3.5, 3, 2.5, 2, 1]
+                  .filter((star) => Number.isInteger(star) || (breakdown[star] ?? 0) > 0)
+                  .map((star) => {
                   const count = breakdown[star] ?? 0;
                   const pct = data.total
                     ? Math.round((count / data.total) * 100)
@@ -302,7 +338,7 @@ export function ReaderReviews({
                 >
                   All ratings ({data.total})
                 </button>
-                {[5, 4, 3].map((star) => {
+                {[5, 4.5, 4, 3.5, 3, 2.5].map((star) => {
                   const count = breakdown[star] ?? 0;
                   if (!count) return null;
                   return (
@@ -364,8 +400,10 @@ export function ReaderReviews({
                         className="reader-stars-pill"
                         aria-label={`${item.rating} out of 5 stars`}
                       >
-                        <span className="stars">{starText(item.rating)}</span>
-                        <b>{item.rating}.0</b>
+                        <span className="stars">
+                          <StarGlyphs rating={item.rating} />
+                        </span>
+                        <b>{item.rating.toFixed(1)}</b>
                       </span>
                       <span className="reader-kind-pill">
                         {item.kind === 'customer' ? 'Project review' : 'Workplace review'}
