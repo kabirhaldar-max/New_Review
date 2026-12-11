@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumb } from '@/components/Breadcrumb';
+import { Icon } from '@/components/Icons';
 import { PageLead } from '@/components/PageLead';
 import { ProjectCard } from '@/components/ProjectCard';
 import {
@@ -37,6 +38,9 @@ export default async function StoryPage({
 
   const company = companyById[story.company];
   const project = projectById[story.project];
+  const paragraphs =
+    story.paragraphs && story.paragraphs.length > 0 ? story.paragraphs : [story.body];
+  const featuredImg = story.image || `/assets/${project.image}`;
 
   return (
     <div className="wrap page-shell">
@@ -47,16 +51,42 @@ export default async function StoryPage({
       <div className="byline">
         <time dateTime={story.date}>{formatDate(story.date)}</time>
         <span>·</span>
-        <Link href={`/company/${company.id}`}>{company.name}</Link>
+        <Link href={`/company/${company.id}`}>
+          {story.authorLabel ? `${story.authorLabel} (${company.name})` : company.name}
+        </Link>
       </div>
+
+      <figure className="feature-image">
+        <img src={featuredImg} alt={story.title} />
+        <figcaption>
+          {story.title} — {company.name}
+        </figcaption>
+      </figure>
+
       <div className="reading-layout story-layout">
         <article className="prose">
           <p className="intro">{story.deck}</p>
-          <p>{story.body}</p>
+          {paragraphs.map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))}
           <section className="assessment">
-            <h2>{story.type === 'Plans' ? 'The plan' : 'What follows'}</h2>
+            <h2>{story.type === 'Plans' ? 'The plan' : 'Highlights & Outlook'}</h2>
             <p>{story.outlook}</p>
           </section>
+
+          {story.sourceUrl && (
+            <div style={{ marginTop: 24 }}>
+              <a
+                href={story.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ab-btn-primary"
+              >
+                Read full story
+                <Icon name="arrow-right" />
+              </a>
+            </div>
+          )}
         </article>
         <aside className="story-related">
           <div className="small-head">From the project desk</div>

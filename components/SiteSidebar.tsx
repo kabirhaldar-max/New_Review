@@ -16,10 +16,8 @@ export function SiteSidebar({
   const pathname = usePathname() || '/';
   const searchParams = useSearchParams();
   const activeCountry = searchParams.get('country') || '';
-  const activeYear = searchParams.get('year') || '2027';
 
   const [openSections, setOpenSections] = useState({
-    tools: false,
     awards: true,
     country: true,
     more: true,
@@ -84,50 +82,31 @@ export function SiteSidebar({
               <Icon name="layers" />
               <span>Projects</span>
             </Link>
-          </nav>
-
-          <div className="ab-sidebar-divider" />
-
-          {/* TOOLS */}
-          <div className="ab-sidebar-group">
-            <button
-              type="button"
-              className="ab-group-toggle"
-              aria-expanded={openSections.tools}
-              onClick={() => toggleSection('tools')}
+            <Link
+              href="/compare"
+              className={`ab-nav-item ${pathname === '/compare' ? 'is-active' : ''}`}
+              onClick={onCloseMobile}
             >
-              <span>TOOLS</span>
-              <Icon name="chevron-down" />
-            </button>
-            {openSections.tools && (
-              <div className="ab-group-items">
-                <Link
-                  href="/compare"
-                  className={`ab-sub-item ${pathname === '/compare' ? 'is-active' : ''}`}
-                  onClick={onCloseMobile}
-                >
-                  <Icon name="bolt" />
-                  <span>Compare Companies</span>
-                </Link>
-                <Link
-                  href="/news"
-                  className={`ab-sub-item ${pathname.startsWith('/news') || pathname.startsWith('/story/') ? 'is-active' : ''}`}
-                  onClick={onCloseMobile}
-                >
-                  <Icon name="article" />
-                  <span>News &amp; Insights</span>
-                </Link>
-                <Link
-                  href="/photography"
-                  className={`ab-sub-item ${pathname === '/photography' ? 'is-active' : ''}`}
-                  onClick={onCloseMobile}
-                >
-                  <Icon name="book" />
-                  <span>Photography</span>
-                </Link>
-              </div>
-            )}
-          </div>
+              <Icon name="bolt" />
+              <span>Compare Companies</span>
+            </Link>
+            <Link
+              href="/news"
+              className={`ab-nav-item ${pathname.startsWith('/news') || pathname.startsWith('/story/') ? 'is-active' : ''}`}
+              onClick={onCloseMobile}
+            >
+              <Icon name="article" />
+              <span>News &amp; Insights</span>
+            </Link>
+            <Link
+              href="/photography"
+              className={`ab-nav-item ${pathname === '/photography' ? 'is-active' : ''}`}
+              onClick={onCloseMobile}
+            >
+              <Icon name="book" />
+              <span>Photography</span>
+            </Link>
+          </nav>
 
           <div className="ab-sidebar-divider" />
 
@@ -145,29 +124,21 @@ export function SiteSidebar({
             {openSections.awards && (
               <div className="ab-group-items">
                 <Link
-                  href="/awards?year=2027"
-                  className={`ab-sub-item ${pathname === '/awards' && activeYear === '2027' ? 'is-active' : ''}`}
+                  href="/awards"
+                  className={`ab-sub-item ${pathname === '/awards' && searchParams.get('tab') !== 'winners' ? 'is-active' : ''}`}
                   onClick={onCloseMobile}
                 >
-                  <span className="ab-year-badge">27</span>
-                  <span>CRCA 2027</span>
-                  <span className="ab-rate-pill">RATE NOW</span>
+                  <Icon name="award" />
+                  <span>By Country &amp; Region</span>
+                  <span className="ab-rate-pill">NEW</span>
                 </Link>
                 <Link
-                  href="/awards?year=2026"
-                  className={`ab-sub-item ${pathname === '/awards' && activeYear === '2026' ? 'is-active' : ''}`}
+                  href="/awards?tab=winners"
+                  className={`ab-sub-item ${pathname === '/awards' && searchParams.get('tab') === 'winners' ? 'is-active' : ''}`}
                   onClick={onCloseMobile}
                 >
                   <span className="ab-year-badge">26</span>
-                  <span>CRCA 2026</span>
-                </Link>
-                <Link
-                  href="/awards?year=2025"
-                  className={`ab-sub-item ${pathname === '/awards' && activeYear === '2025' ? 'is-active' : ''}`}
-                  onClick={onCloseMobile}
-                >
-                  <span className="ab-year-badge">25</span>
-                  <span>CRCA 2025</span>
+                  <span>Winners (2023–2026)</span>
                 </Link>
               </div>
             )}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Icon } from '@/components/Icons';
 import { TOTAL_REVIEWS, employeeRatingByCompany } from '@/lib/review-summaries';
+import { AWARD_PROGRAMS, VERIFIED_WINNERS } from '@/lib/awards-data';
 import {
   PROJECT_COUNTRIES,
   companies,
@@ -209,6 +210,26 @@ export default function HomePage() {
                   {c.name} ({c.count})
                 </Link>
               ))}
+            </div>
+          </div>
+
+          <div className="ab-rail-card">
+            <span className="ab-rate-pill" style={{ display: 'inline-block', marginBottom: 8 }}>
+              GLOBAL &amp; INDIAN AWARDS
+            </span>
+            <h2 className="ab-rail-title">
+              Global &amp; Indian Construction Awards
+            </h2>
+            <p style={{ fontSize: '0.84rem', color: 'var(--muted)', marginBottom: 12 }}>
+              Explore {AWARD_PROGRAMS.length} official award programmes by country &amp; region and {VERIFIED_WINNERS.length} verified winners (2023–2026).
+            </p>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <Link href="/awards" className="ab-rail-link">
+                Browse Awards →
+              </Link>
+              <Link href="/awards?tab=winners" className="ab-rail-link">
+                2023–2026 Winners →
+              </Link>
             </div>
           </div>
         </aside>

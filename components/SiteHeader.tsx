@@ -86,6 +86,10 @@ export function SiteHeader({
           </div>
 
           <div className="ab-topbar-right">
+            <Link href="/awards" className="ab-btn-secondary" style={{ height: 36, padding: '0 14px', borderRadius: 9999 }}>
+              <Icon name="award" />
+              <span>Awards</span>
+            </Link>
             <Link href="/reviews" className="ab-topbar-cta">
               Write a Review
             </Link>

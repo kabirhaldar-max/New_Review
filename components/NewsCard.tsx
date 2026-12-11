@@ -6,6 +6,24 @@ import { companyById, formatDate, type Story } from '@/lib/site-data';
 export function NewsCard({ story }: { story: Story }) {
   return (
     <article className="news-card">
+      {story.image && (
+        <Link
+          href={`/story/${story.id}`}
+          style={{
+            display: 'block',
+            marginBottom: 14,
+            borderRadius: 10,
+            overflow: 'hidden',
+            border: '1px solid var(--ab-border)',
+          }}
+        >
+          <img
+            src={story.image}
+            alt={story.title}
+            style={{ width: '100%', height: 190, objectFit: 'cover' }}
+          />
+        </Link>
+      )}
       <div className="news-card-copy">
         <div className="wire-meta">
           <span className="tag">{story.tag}</span>
@@ -27,7 +45,7 @@ export function NewsCard({ story }: { story: Story }) {
         >
           <span className="news-company" style={{ marginTop: 0 }}>
             <Icon name="building" />
-            {companyById[story.company].name}
+            {story.authorLabel || companyById[story.company].name}
           </span>
           <Link className="card-read-link" href={`/story/${story.id}`}>
             Read more
