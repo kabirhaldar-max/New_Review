@@ -46,11 +46,12 @@ export function SiteHeader({
             >
               <Icon name={mobileSidebarOpen ? 'close' : 'menu'} />
             </button>
-            <Link className="ab-brand" href="/" aria-label="Construction Review home">
-              <span className="ab-brand-mark">
-                <img src="/assets/mark.svg" alt="" width={28} height={28} />
-              </span>
-              <span className="ab-brand-name">ConstructionReview</span>
+            <Link className="ab-brand" href="/" aria-label="hochtief.in Construction Review home">
+              <img
+                src="/assets/logos/hochtief.in.png"
+                alt="hochtief.in Construction Review"
+                className="ab-brand-logo"
+              />
             </Link>
           </div>
 

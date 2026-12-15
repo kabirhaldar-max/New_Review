@@ -7,8 +7,11 @@ export function SiteFooter() {
       <div className="ab-footer-inner">
         <div className="ab-footer-brand">
           <Link className="ab-footer-logo" href="/">
-            <img src="/assets/mark.svg" alt="" width={22} height={22} />
-            <span>ConstructionReview</span>
+            <img
+              src="/assets/logos/hochtief.in.png"
+              alt="hochtief.in Construction Review"
+              style={{ height: 38, width: 'auto', objectFit: 'contain' }}
+            />
           </Link>
           <span className="ab-footer-copy">
             © 2026 Construction Review. All rights reserved.

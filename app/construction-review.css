@@ -2221,14 +2221,11 @@ select:hover { border-color: var(--cr-teal); }
   text-decoration: none;
 }
 
-.ab-brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--ab-blue-soft);
-  display: grid;
-  place-items: center;
-  padding: 4px;
+.ab-brand-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .ab-brand-name {

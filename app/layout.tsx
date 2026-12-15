@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   },
   description:
     'Construction Review covers the engineering, delivery, and companies behind construction projects around the world. Explore project reviews, company profiles, awards, news, and plans.',
-  icons: { icon: '/assets/mark.svg' },
+  icons: { icon: '/assets/logos/hochtief.in.png' },
 };
 
 export const viewport: Viewport = {
